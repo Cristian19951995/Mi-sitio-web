@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cristian Camilo García Cárdenas</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --text: #1f1e1c;
+      --muted: #5e5a54;
+      --border: #e6e1d8;
+      --accent: #2c2a27;
+      --accent-hover: #4a4640;
+      --placeholder-bg: #efeae2;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141413;
+      --surface: #1c1b1a;
+      --text: #f2efe9;
+      --muted: #a8a298;
+      --border: #2c2a27;
+      --accent: #e5dfd5;
+      --accent-hover: #ffffff;
+      --placeholder-bg: #23211f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Barra de navegación limpia (sin iniciales a la izquierda) */
+    header {
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background-color: var(--bg);
+      z-index: 100;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav-container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 0.25rem 0;
+      font-family: inherit;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    .nav-link.active {
+      color: var(--text);
+      font-weight: 600;
+      border-bottom: 1.5px solid var(--text);
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--muted);
+    }
+
+    /* Contenedor principal */
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 5rem;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tipografía editorial */
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-family: Georgia, serif;
+      font-style: italic;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      font-weight: 400;
+      margin: 2.5rem 0 1rem;
+      line-height: 1.3;
+    }
+
+    p {
+      margin-bottom: 1.35rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    /* Botón de Instagram */
+    .instagram-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+      margin-bottom: 2.5rem;
+      padding: 0.65rem 1.2rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .instagram-btn:hover {
+      border-color: var(--text);
+      background-color: var(--surface);
+    }
+
+    .instagram-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* Contenedor de fotografías (después de la información) */
+    .editorial-figure {
+      margin: 2rem 0 3rem;
+    }
+
+    .photo-frame {
+      width: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: var(--placeholder-bg);
+      border: 1px solid var(--border);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: auto;
+      max-height: 480px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      padding: 4rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Artículos y bloques de filosofía */
+    .essay-card {
+      padding: 2.25rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .essay-date {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .essay-card h2 {
+      margin-top: 0;
+    }
+
+    .principle-block {
+      padding: 1.75rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .principle-block h2 {
+      margin-top: 0;
+      font-size: 1.35rem;
+    }
+
+    /* Pie de página */
+    footer {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+    }
+
+    footer a:hover {
+      border-bottom-color: var(--text);
+    }
+
+    @media (max-width: 600px) {
+      .nav-container {
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+      nav {
+        gap: 1rem;
+      }
+      main {
+        padding-top: 2.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <nav aria-label="Navegación principal">
+        <button class="nav-link active" onclick="showPage('inicio', this)">Inicio</button>
+        <button class="nav-link" onclick="showPage('reflexiones', this)">Reflexiones</button>
+        <button class="nav-link" onclick="showPage('filosofia', this)">Mi Filosofía de Vida</button>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar modo de color">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Claro</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PÁGINA 1: INICIO (Información primero, foto después) -->
+    <section id="inicio" class="page-section active">
+      <h1>Cristian Camilo García Cárdenas</h1>
+
+      <p>
+        Siempre he sentido que las mejores presentaciones no ocurren en una hoja de papel ni en una lista de logros, sino en la forma en que una persona conversa, escucha y se comporta cuando no hay ningún beneficio de por medio. Si tuviera que contar quién soy desde un lugar honesto, empezaría diciendo que soy alguien que valora profundamente la autenticidad, la calma y la posibilidad de construir una vida con sentido propio, sin necesidad de competir con nadie ni de vivir pendiente de la aprobación externa.
+      </p>
+
+      <p>
+        Este blog es mi espacio personal para escribir sin el afán de los algoritmos ni el límite de unos cuantos caracteres. Aquí guardo pensamientos largos, aprendizajes que me ha dejado la vida cotidiana y preguntas que me ayudan a entender mejor el mundo que me rodea. Me gusta observar los detalles que casi siempre pasan de largo: la manera en que una buena charla puede cambiar el rumbo de un día pesado, el valor de mantener la palabra cuando sería más fácil buscar una excusa, y la tranquilidad que se siente al actuar con rectitud incluso en los asuntos más pequeños.
+      </p>
+
+      <p>
+        Quien entre a estas páginas no va a encontrar un currículo ni un catálogo de habilidades. Va a encontrar a una persona real, con convicciones firmes y con ganas constantes de aprender, mejorar su carácter y aportar algo positivo a la vida de quienes lo rodean.
+      </p>
+
+      <a class="instagram-btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+        <span>Conectar en Instagram @cristiancamilogarciacardenas</span>
+      </a>
+
+      <!-- Foto principal ubicada después de la presentación -->
+      <figure class="editorial-figure">
+        <div class="photo-frame">
+          <img src="IMG_0061.jpeg" alt="Cristian Camilo García Cárdenas" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="photo-fallback" style="display: none;">
+            Coloca tu foto llamada <strong>IMG_0061.jpeg</strong> en la misma carpeta que este archivo para mostrarla aquí.
+          </div>
+        </div>
+        <figcaption>Buscando la calma en los pequeños detalles.</figcaption>
+      </figure>
+
+      <h2>Lo que realmente importa en mi día a día</h2>
+
+      <p>
+        A lo largo del tiempo he ido descubriendo que la verdadera madurez no consiste en tenerlo todo resuelto, sino en aprender a mantener la serenidad frente a lo que no controlamos y la disciplina en lo que sí depende de nosotros. Disfruto enormemente los espacios de silencio para ordenar mis ideas, la compañía de personas leales con las que se puede hablar sin filtros y la satisfacción silenciosa de saber que cada paso que doy está alineado con mis valores.
+      </p>
+
+      <p>
+        Creo que ser una buena persona es una decisión que se renueva todos los días. No se trata de ser perfecto ni de no cometer errores, sino de tener la humildad de reconocer cuando uno se equivoca, la empatía para ponerse en los zapatos del otro y la firmeza para no negociar jamás el respeto ni la dignidad humana.
+      </p>
+    </section>
+
+    <!-- SUBPÁGINA 1: REFLEXIONES -->
+    <section id="reflexiones" class="page-section">
+      <h1>Reflexiones</h1>
+      <p class="subtitle">Escritos largos para leer con calma sobre la vida, el carácter y lo que nos hace humanos.</p>
+
+      <figure class="editorial-figure">
+        <div class="photo-frame">
+          <img src="reflexiones.jpg" alt="Espacio de escritura y calma" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="photo-fallback" style="display: none;">
+            Coloca una imagen llamada <strong>reflexiones.jpg</strong> en esta carpeta para ilustrar esta sección.
+          </div>
+        </div>
+        <figcaption>Escribir para ordenar las ideas, sin prisa.</figcaption>
+      </figure>
+
+      <article class="essay-card">
+        <span class="essay-date">Escrito I</span>
+        <h2>La nobleza de hacer las cosas bien cuando nadie está mirando</h2>
+        <p>
+          He llegado a creer que el verdadero carácter de una persona no se demuestra en los grandes escenarios ni en los momentos en que se busca el aplauso público, sino en la discreción de lo cotidiano, allí donde nadie está vigilando ni llevando la cuenta. La integridad es, en esencia, una conversación silenciosa con uno mismo: la decisión de mantener la palabra empeñada, de actuar con justicia en lo pequeño y de tratar a los demás con dignidad aun cuando sería más fácil o conveniente tomar un atajo.
+        </p>
+        <p>
+          Vivir con rectitud en lo invisible no es una postura moralista, sino una búsqueda de paz interior. Al final del día, cuando el ruido del entorno se apaga, lo único que realmente nos acompaña es la tranquilidad de saber que no negociamos nuestros valores por un momento de comodidad o aprobación pasajera.
+        </p>
+      </article>
+
+      <article class="essay-card">
+        <span class="essay-date">Escrito II</span>
+        <h2>Vivir con presencia: el antídoto contra los días en piloto automático</h2>
+        <p>
+          Nos hemos acostumbrado a habitar en el siguiente instante, pensando siempre en lo que falta por hacer, en el pendiente de mañana o en la prisa por llegar a alguna parte. Sin darnos cuenta, convertimos los días en un trámite acelerado donde las conversaciones se vuelven superficiales y los momentos sencillos pasan de largo sin dejar huella.
+        </p>
+        <p>
+          Estar presente no es un concepto abstracto; es una práctica diaria que requiere paciencia. Significa aprender a escuchar de verdad, a detenerse a observar sin el impulso de capturarlo todo en una pantalla, y a valorar el tiempo que compartimos con quienes queremos. Detener la inercia del piloto automático es recuperar la capacidad de asombro y la serenidad que solo se encuentran en el ahora.
+        </p>
+      </article>
+
+      <article class="essay-card">
+        <span class="essay-date">Escrito III</span>
+        <h2>El valor de las conversaciones honestas y los vínculos que suman</h2>
+        <p>
+          Con los años uno entiende que la calidad de nuestra vida está profundamente ligada a la calidad de nuestras conversaciones. No se trata de estar rodeado de mucha gente, sino de contar con personas verdaderas: aquellas con quienes no hace falta fingir fortaleza cuando el día pesa, ni medir cada palabra por temor al juicio.
+        </p>
+        <p>
+          Cuidar esos vínculos exige tiempo, lealtad y disposición para escuchar sin interrumpir. Una amistad sincera o una charla honesta pueden devolvernos la claridad en medio de cualquier duda y recordarnos lo esencial de caminar acompañados.
+        </p>
+      </article>
+    </section>
+
+    <!-- SUBPÁGINA 2: MI FILOSOFÍA DE VIDA -->
+    <section id="filosofia" class="page-section">
+      <h1>Mi Filosofía de Vida</h1>
+      <p class="subtitle">Principios narrados a profundidad sobre cómo elijo caminar cada día.</p>
+
+      <figure class="editorial-figure">
+        <div class="photo-frame">
+          <img src="filosofia.jpg" alt="Camino natural en calma" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="photo-fallback" style="display: none;">
+            Coloca una imagen llamada <strong>filosofia.jpg</strong> en esta carpeta para ilustrar esta sección.
+          </div>
+        </div>
+        <figcaption>El camino se descubre andando.</figcaption>
+      </figure>
+
+      <div class="principle-block">
+        <h2>1. Integridad antes que conveniencia</h2>
+        <p>
+          Hacer lo correcto aunque tome más tiempo o implique un camino más largo. He aprendido que la tranquilidad de conciencia es un patrimonio que no se cambia por ningún atajo. De nada sirve avanzar rápido si en el camino se compromete lo que somos. Prefiero la calma de poder mirar atrás sabiendo que actué con honestidad, rectitud y lealtad a mis principios, incluso cuando nadie estaba mirando.
+        </p>
+      </div>
+
+      <div class="principle-block">
+        <h2>2. Respeto absoluto por cada historia humana</h2>
+        <p>
+          Entender que detrás de cada persona hay luchas, miedos y sueños que desconocemos por completo. Tratar a todos con amabilidad, escuchar con verdadera atención y evitar el juicio fácil es una regla innegociable en mi vida. La calidad de un ser humano se mide en cómo trata a los demás cuando no tiene nada que ganar de ellos, buscando siempre aportar serenidad y comprensión.
+        </p>
+      </div>
+
+      <div class="principle-block">
+        <h2>3. Serenidad mental y dominio propio</h2>
+        <p>
+          Aprender a responder con templanza en lugar de reaccionar desde el impulso o la prisa. No permitir que el ruido externo, el mal humor ajeno o los tropiezos diarios gobiernen mi estado de ánimo. Construir paz interior requiere disciplina, elegir con cuidado dónde pongo mi energía, mantener la cabeza fría en los momentos complejos y recordar que el autocontrol es la mayor fortaleza que podemos cultivar.
+        </p>
+      </div>
+
+      <div class="principle-block">
+        <h2>4. Gratitud diaria y mejora continua</h2>
+        <p>
+          Valorar profundamente lo que hoy está presente —la salud, la familia, la palabra cumplida y la oportunidad de empezar cada mañana— mientras sigo trabajando con paciencia por ser una mejor persona. Ser agradecido no es conformarse; es avanzar con los pies en la tierra, aprender de los errores con humildad y mantener la curiosidad despierta.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Cristian Camilo García Cárdenas</span>
+    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+      Instagram @cristiancamilogarciacardenas
+    </a>
+  </footer>
+
+  <script>
+    // Navegación entre las tres vistas en un solo archivo
+    function showPage(pageId, buttonElement) {
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      document.getElementById(pageId).classList.add('active');
+      buttonElement.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Modo claro / oscuro con guardado automático
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    const root = document.documentElement;
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = 'Oscuro';
+      } else {
+        root.removeAttribute('data-theme');
+        themeIcon.textContent = '☀️';
+        themeLabel.textContent = 'Claro';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('blog-theme') || 'light';
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('blog-theme', next);
+      applyTheme(next);
+    });
+  </script>
+</body>
+</html>
